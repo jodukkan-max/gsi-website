@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" class="is-loading">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>News | Green Sources Investment</title>
+<meta name="description" content="Green Sources Investment (GSI): solar EPC since 2009, Jordan and UAE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/gsi.css">
+<link rel="stylesheet" href="assets/inner.css">
+</head>
+<body class="inner">
+<div class="curtain" id="curtain" aria-hidden="true"><img src="https://www.gsi.jo/wp-content/uploads/2024/09/GSI-Logo.png" alt=""></div>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2FA36B"/>
+      <stop offset="1" stop-color="#9FE6C1"/>
+    </linearGradient>
+  </defs>
+  <symbol id="leaf" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+    <path d="M60 6C98 28 112 66 60 114C8 66 22 28 60 6Z"/>
+    <path d="M60 22V112M60 48L80 34M60 68L88 50M60 88L84 74M60 48L40 34M60 68L32 50M60 88L36 74"/>
+  </symbol>
+  <symbol id="sun" viewBox="0 0 200 200" fill="none" stroke="currentColor">
+    <circle cx="100" cy="100" r="36" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="50" stroke-width="1" stroke-dasharray="2 6"/>
+    <circle cx="100" cy="100" r="78" stroke-width="26" stroke-dasharray="1.6 11.5"/>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 8h10M9 4l4 4-4 4"/>
+  </symbol>
+  <symbol id="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>
+  </symbol>
+  <symbol id="bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 2L4 14h7l-1 8 9-12h-7z"/>
+  </symbol>
+  <symbol id="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.6L16 9.5"/>
+  </symbol>
+</svg>
+<header class="header" id="header">
+  <div class="wrap nav">
+    <a href="index.html" class="logo" aria-label="Green Sources Investment — home"><img src="https://www.gsi.jo/wp-content/uploads/2024/09/GSI-Logo.png" alt="GSI — Green Sources Investment" width="93" height="36"></a>
+    <nav class="nav-links" aria-label="Primary"><a href="index.html">Home</a><div class="nav-drop"><a href="about.html">About Us</a><div class="drop-menu"><a href="about.html">Who We Are</a><a href="chairman.html">Chairman's Speech</a><a href="team.html">Our Team</a><a href="partners.html">Partners &amp; Clients</a><a href="certificates.html">Certificates</a></div></div><a href="projects.html">Our Projects</a><a href="services.html">Our Services</a><a href="news.html" class="active">News</a><a href="careers.html">Careers</a></nav>
+    <a href="contact.html" class="btn btn-primary nav-cta">Contact Us <span class="ic"><svg><use href="#arrow"/></svg></span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <nav aria-label="Mobile"><a href="index.html">Home</a><a href="about.html">About Us</a><a class="sub" href="chairman.html">Chairman's Speech</a><a class="sub" href="team.html">Our Team</a><a class="sub" href="partners.html">Partners &amp; Clients</a><a class="sub" href="certificates.html">Certificates</a><a href="projects.html">Our Projects</a><a href="services.html">Our Services</a><a href="news.html">News</a><a href="careers.html">Careers</a><a href="contact.html">Contact Us</a></nav>
+    <p>Al-Sakhra Al-Mosharafa St., Amman, Jordan<br>info@gsi.jo · +962 6 47 3 68 00</p>
+  </div>
+</header>
+<main>
+<section class="ph">
+  <div class="ph-card" style="min-height:min(56vh,480px)">
+    <img class="ph-img" id="artHero" data-speed="0.12" src="" alt="">
+    <div class="ph-shade"></div>
+    <div class="wrap ph-content">
+      <nav class="crumbs rv" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><a href="news.html">News</a></nav>
+      <p class="art-date rv" id="artDate" style="--d:100ms"></p>
+      <h1 id="artTitle" class="rv" style="--d:200ms;margin-top:10px;font-size:clamp(34px,4.6vw,66px);max-width:22ch"></h1>
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <article class="wrap article">
+    <div class="hero-img rv"><img id="artImg" src="" alt=""></div>
+    <div class="prose" id="artBody"></div>
+    <div class="art-nav" id="artNav"></div>
+  </article>
+</section>
+
+</main>
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-giant" aria-hidden="true">GSI</div>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="wordmark"><b>GSI</b><span>Green Sources<br>Investment</span></div>
+          <p>Delivering efficient solar energy solutions, including on-grid, off-grid and hybrid systems for a sustainable future.</p>
+          <div class="social">
+            <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a>
+            <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.5v-7l6 3.5z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="careers.html">Careers</a><a href="news.html">News</a></div>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <div class="footer-links"><a href="team.html">Our Team</a><a href="partners.html">Partners &amp; Clients</a><a href="certificates.html">Certificates</a><a href="projects.html">Our Projects</a><a href="services.html">Our Services</a><a href="contact.html">Contact Us</a></div>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <div class="footer-links"><span>Al-Sakhra Al-Mosharafa St., Amman, Jordan</span><a href="mailto:info@gsi.jo">info@gsi.jo</a><a href="tel:+96264736800">+962 6 47 3 68 00</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Green Sources Investment (GSI). All rights reserved.</span><span>ISO 9001:2015 · ISO 14001:2015 · ISO 45001:2018</span></div>
+    </div>
+  </div>
+</footer>
+<script src="assets/gsi.js"></script>
+<script>
+(function(){
+  var posts = [{"slug": "a-strategic-partnership-with-sineng-electric-at-wfes", "title": "A Strategic Partnership With Sineng Electric At WFES", "date": "26 Jan 2026", "img": "https://www.gsi.jo/wp-content/uploads/2026/01/1768837816910.jpeg", "body": ["Building on the success of two joint projects, Green Sources Investment Company is proud to officially formalize our strategic partnership with Sineng Electric at WFES. Signed in the presence of our General Manager, Eng. Ahmad Al Obaisi, this agreement marks a significant milestone in our shared commitment to excellence in renewable energy."]}, {"slug": "commercial-operation-begins-at-the-masader-al-haq-solar-power-plant-in-maan-with-a-capacity-of-50-mw", "title": "Commercial Operation Begins at the Masader Al-Haq Solar Power Plant in Ma'an with a Capacity of 50 MW", "date": "07 Dec 2025", "img": "https://www.gsi.jo/wp-content/uploads/2025/12/50-Mwp.webp", "body": ["Masader Al-Haq Solar Energy Company announced on Monday the start of commercial operation of the Masader Al-Haq project in Ma’an, with a capacity of 50 megawatts, as part of efforts to support the Kingdom’s transition to clean energy.", "The plant began operating on Sunday after receiving commercial operation approval from the National Electric Power Company (NEPCO), effective November 30.", "The project contributes to supporting the local community in Ma’an by training a group of male and female engineers to operate and supervise the plant. The construction of the plant was also distinguished by the fact that all stages of implementation and financing up to operation were carried out by Jordanian expertise and manpower.", "The plant relies on the latest solar energy technologies, including one of the most advanced solar panel cleaning systems— the only one of its kind in Jordan— to ensure optimal electricity generation.", "The facility represents a cornerstone in generating electricity from clean energy in Jordan and is considered one of the most important solar power plants in the Kingdom.", "A major event is expected to be held soon to celebrate its official inauguration, with the attendance of the Minister of Energy, key stakeholders, leaders from Jordan’s solar energy sector, and representatives from various commercial, banking, and governmental institutions."]}, {"slug": "aswaq-al-salam-solar-energy-power-plant", "title": "GSI Successfully Completed the Aswaq Al-Salam Solar Power Plant", "date": "24 Feb 2025", "img": "https://www.gsi.jo/wp-content/uploads/2025/02/Aswaq-Al-Salam-Solar-energy-Power-Plant.webp", "body": ["Green Sources Investment Company (GSI) has successfully completed the Aswaq Al-Salam Solar Power Plant, a 900 kWp / 800 kVA on-grid system. Covering an area of 8,234 m², this project utilizes high-efficiency solar panels and an innovative carport (V Shape) and rooftop mounting structure to optimize space and energy production.The project is expected to generate approximately 1.58 MWh of clean energy in its first operational year, contributing to a more sustainable and energy-efficient future.", "Solar energy is shaping the future of sustainability in Jordan, helping communities embrace cleaner alternatives and reduce dependency on conventional power sources. With projects like these, we are paving the way for a greener and more resilient energy landscape."]}, {"slug": "gsi-business-park-solar-energy-project", "title": "Successful Completion of the Business Park (1.617 MWp) Solar Project", "date": "24 Feb 2025", "img": "https://www.gsi.jo/wp-content/uploads/2025/02/GSI-Business-Park-solar-energy-project.webp", "body": ["This on-grid solar power system contribute to Jordan’s growing renewable energy landscape, optimizing urban spaces for clean energy production.As Jordan continues its transition towards sustainable energy, solar power plays a crucial role in reducing reliance on traditional energy sources and lowering carbon emissions.", "Project like this drives environmental progress, support energy independence, and pave the way for a cleaner future."]}, {"slug": "maan-jordan-solar-energy-solar-system-project", "title": "Latest Progress on the HPP 60 MWp Ma'an Jordan Solar Project", "date": "24 Feb 2025", "img": "https://www.gsi.jo/wp-content/uploads/2025/02/MAAN-JORDAN-GSI-solar-energy-project.webp", "body": ["We’ve successfully completed Scope One, which involved crucial activities such as site grading, leveling, road construction, and fencing. This milestone is a testament to the exceptional collaboration across our teams, especially the civil works and quality management teams, whose dedication was key to this achievement.", "We’ve also made significant progress in installing the combiner box cables, a key step for the system’s performance and reliability. Advanced techniques, including rollers, supports, and protective sheets, were used to ensure smooth and damage-free installation.At Green Sources Investment Company, we prioritize both safety and sustainability. Our team adhered to strict safety protocols and utilized the proper PPE, ensuring a secure working environment while delivering on our environmental goals. We remain committed to reducing our carbon footprint and advancing renewable energy solutions that contribute to a sustainable future.Ma’an is now home to a major renewable energy initiative, driving energy independence and sustainable growth. This project showcases the immense potential of renewable energy to make a lasting positive impact on communities and the environment.The successful completion of these phases sets a solid foundation for the next steps in this important project, and we are excited to continue advancing towards our environmental and energy goals."]}, {"slug": "gsi-ja-solar", "title": "GSI & JA Solar Partnership", "date": "24 Feb 2025", "img": "https://www.gsi.jo/wp-content/uploads/2025/02/GSI-JA-Solar.webp", "body": ["Green Sources Investment Company (GSI) is proud to announce our partnership with JA Solar through the signing of a significant 110MW PV agreement, reinforcing our ongoing commitment to collaboration and excellence in advancing solar energy solutions. This milestone was further highlighted by receiving the Partnership Excellence Award. 🌱", "We are honored to work alongside JA Solar, a respected partner whose dedication to innovation and sustainability aligns with our own values. Together, we continue to make meaningful progress towards a greener tomorrow."]}, {"slug": "gsi-factory-acceptance-test", "title": "GSI Successfully Completes Factory Acceptance Test (FAT)", "date": "24 Feb 2025", "img": "https://www.gsi.jo/wp-content/uploads/2025/02/GSI-Factory-Acceptance-Test.webp", "body": ["Green Sources Investment proudly announces the successful completion of the Factory Acceptance Test (FAT). The milestone was achieved at Huawei offices in collaboration with the Electricity Distribution Company (EDCO) team.", "This significant achievement underscores Green Sources Investment’s commitment to delivering high-quality solutions and fostering strong partnerships. The successful FAT marks a crucial step forward in the project, paving the way for its next phases.", "“We are thrilled to reach this milestone,” a company representative said. “It reflects our dedication to precision, teamwork, and innovation. We extend our heartfelt gratitude to everyone who played a part in this success.”", "Green Sources Investment remains committed to excellence and looks forward to continuing its journey of delivering impactful and innovative solutions."]}, {"slug": "cairo-amman-bank-agreement", "title": "Cairo Amman Bank Signed an Agreement with Al Haq for Energy", "date": "24 Feb 2025", "img": "https://www.gsi.jo/wp-content/uploads/2025/02/Cairo-Amman-Bank-agreement-.webp", "body": ["Cairo Amman Bank signed an agreement with Masadir Al Haq for Energy Consultancy Services to finance the construction of a 50-megawatt solar power plant under the Build-Own-Operate (B.O.O) system. This project is unique in Jordan, utilizing the latest technology for large-scale solar power plants, aiming to provide clean energy to support a greener environment in the Kingdom. The agreement, also involving the National Electric Power Company, aligns with the bank’s sustainability and environmental responsibility strategy, in line with the Central Bank of Jordan’s green financing initiatives to address climate change risks. This marks the first time a local Jordanian bank, Cairo Amman Bank, solely finances a project of this scale for a Jordanian company. The initiative ensures stable, sustainable, safe, and reliable energy supplies, contributing to Jordan’s economic prosperity and sustainability."]}, {"slug": "nour-al-aqaba-energy-development", "title": "AEPCo Kuwait and GSI Launch Nour Al-Aqaba Energy for Solar Development in Jordan", "date": "24 Feb 2025", "img": "https://www.gsi.jo/wp-content/uploads/2025/02/Nour-Al-Aqaba-Energy-GSI-jordan.webp", "body": ["Amman, Jordan, 19 January 2024: Alternative Energy Projects Company Kuwait (AEPCo Kuwait) – a member of Kuwait’s KIPCO Group – have partnered up with Jordan-based development, contracting and investment company Green Sources Investments (GSI) and have created a joint partnership Company Nour Al-Aqaba Energy.", "The aim of this newly formed entity between the companies is to become a platform for commercial and industrial solar projects in the Hashemite Kingdom of Jordan. The solar market has been one of the longest and most mature markets in the MENA region with focus on supporting the commercial and industrial sectors in reducing both their operational expenses, carbon footprint and increasing their operational competitiveness.", "Noor Al Aqaba has kicked off its first project located in Al Aqaba region with a capacity of 5MWac, this project will be structured under a wheeling scheme and is expected to come online in quarter four this year. The project is to offset 6000 tons of CO2emissions annually.", "On this occasion, Dr. Hassan Qasem, AEPCo’s CEO said,", "“Noor Al Aqaba project comes as a remarkable addition to our strong partnership with Green Sources Investments and it solidifies our long-term interest in Jordan’s solar market! We are excited to have it as an addition to our assets portfolio to increase our net zero carbon target for Jordan.”", "On his part, Engineer Maher El Farraj, CEO of GSI said,", "“We are pleased to forge this partnership with AEPCo and build on our strong track record in solar projects development, finance, execution and asset management. AEPCo brings strong regional know-how and experience that would help support building a solid platform for solar projects here in Jordan.”", "Alternative Energy Projects Co. (AEPCo) is a Kuwait based company specialized in renewable energy. AEPCo has been developing renewable energy projects since 2016 and has a track record of about 650 MW around the MENA region. AEPCo is a fully owned subsidiary of Kuwait Projects Company (Holding) (KIPCO Group). KIPCO’s operations extend across the Middle East and North African region in countries such as Kuwait, Jordan, Saudi Arabia, Oman and more. With holdings in sectors such as financial services, media, manufacturing, and real estate, KIPCO Group comprises over 60+ companies and employs over 16,000 people in 24 countries. AEPCo. is specialized in renewable energy systems and provides consultative services on energy conservation, thus providing innovative solutions to its customers.", "Green Sources Investments (GSI Ltd.) Founded in 2009, Green Sources Investments (GSI Ltd.) is a dedicated EPC (Engineering, Procurement and Construction) firm focusing on Photovoltaic Solar renewable energy and the development of solar projects. GSI Ltd. offers comprehensive solutions for the effective execution of solar PV projects, leveraging its extensive expertise as a global solar EPC. The company specializes in Full Service EPC for both small and large scale PV ventures. Renowned for its commitment to customer satisfaction, GSI Ltd. maintains a reputation for quality without compromising on service. Their business philosophy revolves around customer contentment, offering competitive pricing for their products. The team at GSI Ltd. consists of highly skilled engineers, distinguished by their top academic achievements in electrical and electromechanical engineering. These motivated and ambitious professionals provide exceptional guidance and maintain regular communication throughout project development."]}, {"slug": "solar-energy-project-yas-bay", "title": "Harnessing the Sun: GSI's Innovative Solar Project at Yas Bay", "date": "24 Feb 2025", "img": "https://www.gsi.jo/wp-content/uploads/2025/02/yas-bay-Solar-Project-energy.webp", "body": ["Green Sources Investment (GSI), a leader in the renewable energy sector since 2009, is proud to announce the launch of a significant new project in Yas Bay. This initiative marks a significant step in our journey to provide sustainable and innovative energy solutions.", "The Project: Our latest venture involves the design, supply, and commissioning of a cutting-edge photovoltaic solar power plant with a nominal output power of 524.4 kWp, after being converted from DC to AC and then wheeled to the installations through the distributor grid. The solar power plant will be grid-connected with the local electricity distribution company.", "The project is tailored to meet the electrical needs of Yas Bay . This ambitious project showcases our commitment to sustainable energy and our prowess in the EPC domain.", "Innovations and Technologies: At the heart of this project are our bi-facial PV modules and efficient parking systems, exemplifying our dedication to using the latest technologies and innovations. These advancements ensure that the solar power plant is not only effective but also a benchmark in renewable energy implementation.", "Impact and Future Vision: The completion of this project is a testament to GSI’s expertise and commitment to sustainability. It’s a step towards reducing carbon footprints and embracing cleaner energy sources. As we continue to expand our horizons, GSI remains dedicated to pioneering projects that make a real difference in the world of renewable energy.", "Join us in celebrating this milestone and stay tuned for more updates as we forge ahead in our mission to create a greener planet."]}];
+  var q = new URLSearchParams(location.search).get('p');
+  var i = Math.max(0, posts.findIndex(function(p){ return p.slug === q; }));
+  var p = posts[i];
+  document.title = p.title + ' | Green Sources Investment';
+  document.getElementById('artTitle').textContent = p.title;
+  document.getElementById('artDate').textContent = p.date;
+  document.getElementById('artHero').src = p.img; document.getElementById('artImg').src = p.img; document.getElementById('artImg').alt = p.title;
+  document.getElementById('artBody').innerHTML = p.body.map(function(t){ var d = document.createElement('p'); d.textContent = t; return d.outerHTML; }).join('');
+  var prev = posts[i - 1], next = posts[i + 1], nav = '';
+  nav += prev ? '<a href="news-post.html?p=' + prev.slug + '"><small>Newer</small><b></b></a>' : '<span></span>';
+  nav += next ? '<a href="news-post.html?p=' + next.slug + '"><small>Older</small><b></b></a>' : '<span></span>';
+  var n = document.getElementById('artNav'); n.innerHTML = nav;
+  var bs = n.querySelectorAll('b'), k = 0;
+  if (prev) bs[k++].textContent = prev.title; if (next) bs[k].textContent = next.title;
+})();
+</script>
+</body>
+</html>
