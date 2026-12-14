@@ -1616,15 +1616,6 @@ html.is-loading .hero .split .wi{transform:translateY(108%)!important;transition
       }
     }
 
-    // marquee
-    if (mq) {
-      var mr = mq.getBoundingClientRect();
-      if (mr.top < vh && mr.bottom > 0) {
-        var d = (vh - mr.top);
-        mqA.style.transform = 'translate3d(' + (-d * 0.55).toFixed(1) + 'px,0,0)';
-        mqB.style.transform = 'translate3d(' + (d * 0.4 - mqB.scrollWidth / 2).toFixed(1) + 'px,0,0)';
-      }
-    }
 
     // zoom
     if (zoom) {
@@ -1889,6 +1880,46 @@ html.is-loading .hero .split .wi{transform:translateY(108%)!important;transition
   window.addEventListener('resize', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   fit();
+})();
+</script>
+<script>
+/* ===== marquee: always moving, faster while the page scrolls ===== */
+(function(){
+  'use strict';
+  var mq = document.querySelector('.mq'), A = document.getElementById('mqA'), B = document.getElementById('mqB');
+  if (!mq || !A || !B || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function setup(row){
+    var set = Array.prototype.filter.call(row.children, function(c){ return !c.hasAttribute('aria-hidden'); });
+    var n = set.length;
+    while (row.scrollWidth < 2 * (row.children[n].offsetLeft - row.children[0].offsetLeft) + window.innerWidth + 200) {
+      set.forEach(function(c){ var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); row.appendChild(k); });
+    }
+    return { row: row, n: n, cyc: 0, pos: 0 };
+  }
+  var a = setup(A), b = setup(B);
+  function measure(){ [a, b].forEach(function(r){ r.cyc = r.row.children[r.n].offsetLeft - r.row.children[0].offsetLeft; }); }
+  measure();
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  var boost = 0, lastY = window.scrollY, on = true, t0 = 0;
+  window.addEventListener('scroll', function(){
+    var y = window.scrollY; boost = Math.min(boost + Math.abs(y - lastY) * 0.025, 12); lastY = y;
+  }, { passive: true });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ on = es[0].isIntersecting; }).observe(mq);
+  function tick(t){
+    var dt = t0 ? Math.min(0.05, (t - t0) / 1000) : 0; t0 = t;
+    boost *= Math.pow(0.08, dt);
+    if (on && a.cyc && b.cyc) {
+      var f = 1 + boost;
+      a.pos = (a.pos + 70 * f * dt) % a.cyc;
+      b.pos = (b.pos + 50 * f * dt) % b.cyc;
+      A.style.transform = 'translate3d(' + (-a.pos).toFixed(1) + 'px,0,0)';
+      B.style.transform = 'translate3d(' + (b.pos - b.cyc).toFixed(1) + 'px,0,0)';
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
 })();
 </script>
 </body>
