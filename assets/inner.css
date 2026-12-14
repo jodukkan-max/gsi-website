@@ -349,3 +349,6 @@ body.inner{background:#fff}
 /* brand iconography: thin outline ring, green line icon */
 body .sol-ic,body .sol-card .ic{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--green)}
 body .sol:hover .sol-ic,body .sol-card:hover .ic{background:transparent;box-shadow:inset 0 0 0 1.5px var(--mint);color:var(--mint)}
+
+/* page transition curtain in the brand green, like the loading screen */
+.curtain{background:var(--green)}
