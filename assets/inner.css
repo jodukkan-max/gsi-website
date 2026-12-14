@@ -69,7 +69,7 @@ body.inner{background:#fff}
 .mv2 p{font-size:17px;line-height:1.7;color:var(--muted)}
 .mv2 article:last-child p{color:rgba(255,255,255,.78)}
 .mv2 .ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--green)}
-.mv2 article:last-child .ic{background:rgba(227,229,102,.14);color:var(--mint)}
+.mv2 article:last-child .ic{background:rgba(91,208,140,.14);color:var(--mint)}
 .mv2 .ic svg{width:26px;height:26px}
 
 /* sticky values */
@@ -328,7 +328,7 @@ body.inner{background:#fff}
 .pcard:hover .role,.pcard:focus-within .role,.pcard:focus .role{max-height:260px;opacity:1;margin-top:12px}
 .pcard:hover .role p,.pcard:focus-within .role p{margin:0;max-height:none}
 .pcard:hover::before,.pcard:focus::before{opacity:1}
-.pcard .noimg{position:absolute;inset:0;z-index:-2;display:grid;place-items:center;padding-bottom:22%;background:radial-gradient(circle at 70% 20%,#33665E,var(--forest) 70%);color:rgba(227,229,102,.45)}
+.pcard .noimg{position:absolute;inset:0;z-index:-2;display:grid;place-items:center;padding-bottom:22%;background:radial-gradient(circle at 70% 20%,#33665E,var(--forest) 70%);color:rgba(91,208,140,.45)}
 .pcard .noimg svg{width:38%;height:auto}
 /* phones: one project per row; "Our Role" opens on hover, or on tap (focus) for touch screens */
 @media (max-width:700px){
