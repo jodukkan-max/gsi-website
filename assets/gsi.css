@@ -764,3 +764,7 @@ html.is-loading .hero .split .wi{transform:translateY(108%)!important;transition
   .zoom{height:auto}.zoom-sticky{position:relative}.zoom-mask{display:none}.zoom-cap{opacity:1;translate:none}.zoom-shade{opacity:1}
   .img-reveal{clip-path:none}
 }
+
+.footer-logo{display:inline-block;margin-bottom:6px}
+.footer-logo img{height:62px;width:auto;display:block}
+@media(max-width:720px){.footer-logo img{height:48px}}
