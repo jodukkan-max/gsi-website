@@ -798,6 +798,9 @@ html.is-loading .hero .split .wi{transform:translateY(108%)!important;transition
 .cta-inner .plx-img{opacity:1}
 .cta-shade{background:linear-gradient(100deg,rgba(37,78,72,.7) 20%,rgba(37,78,72,.3) 65%,rgba(37,78,72,.08))}
 .cta-info div{background:rgba(37,78,72,.35)}
+/* Safari: blurred glass inside the pinned hero can stop painting after scrolling back */
+.hero .hstat,.hero .hero-tag{-webkit-backdrop-filter:none;backdrop-filter:none}
+.hero-card{will-change:auto}
 </style>
 <script>document.documentElement.classList.add("is-loading");setTimeout(function(){document.documentElement.classList.remove("is-loading");var l=document.getElementById("loader");if(l)l.style.display="none"},6000);</script>
 <link rel="stylesheet" href="assets/inner.css?v=20261214b">
@@ -1376,7 +1379,7 @@ html.is-loading .hero .split .wi{transform:translateY(108%)!important;transition
     var mob = vw < 600;
     var t0 = mob ? 80 : 92, s0 = mob ? 10 : 24, b0 = mob ? 10 : 24, r0 = mob ? 26 : 36;
     var k = 1 - q;
-    heroCard.style.clipPath = 'inset(' + (t0 * k).toFixed(1) + 'px ' + (s0 * k).toFixed(1) + 'px ' + (b0 * k).toFixed(1) + 'px ' + (s0 * k).toFixed(1) + 'px round ' + (r0 * k).toFixed(1) + 'px)';
+    heroCard.style.clipPath = k < 0.002 ? 'none' : 'inset(' + (t0 * k).toFixed(1) + 'px ' + (s0 * k).toFixed(1) + 'px ' + (b0 * k).toFixed(1) + 'px ' + (s0 * k).toFixed(1) + 'px round ' + (r0 * k).toFixed(1) + 'px)';
     heroImg.style.transform = 'scale(' + (1.18 - 0.14 * q + 0.06 * clamp((p - 0.55) / 0.45)) + ')';
     var fadeOut = clamp((p - 0.3) / 0.25);
     heroContent.style.transform = 'translate3d(0,' + (-p * 220).toFixed(1) + 'px,0)';
