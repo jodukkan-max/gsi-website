@@ -122,7 +122,7 @@
   /* ---------- lightbox ---------- */
   var lb = $('#lightbox');
   if (lb) {
-    $$('[data-zoom]').forEach(function(el){ el.addEventListener('click', function(){ $('img', lb).src = el.dataset.zoom; lb.classList.add('open'); }); });
+    $$('[data-zoom]').forEach(function(el){ el.addEventListener('click', function(e){ if (e.target.closest('a')) return; $('img', lb).src = el.dataset.zoom; lb.classList.add('open'); }); });
     lb.addEventListener('click', function(){ lb.classList.remove('open'); });
   }
 
