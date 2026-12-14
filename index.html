@@ -832,8 +832,13 @@ html.is-loading .hero .split .wi{transform:translateY(108%)!important;transition
 .vid figcaption h3{font-size:20px;font-weight:700;color:var(--ink);margin:0}
 .vid-tag{font-size:12.5px;font-weight:700;color:var(--green);background:rgba(0,166,79,.1);padding:6px 12px;border-radius:999px;white-space:nowrap}
 @media(max-width:820px){.vids-grid{grid-template-columns:1fr}.vids-head{flex-direction:column;align-items:flex-start}.vid-play{width:62px;height:62px;margin:-31px 0 0 -31px}}
+.footer-certs{display:flex;gap:12px;margin-top:22px}
+.footer-certs a{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:600;color:rgba(255,255,255,.75);transition:color .3s}
+.footer-certs img{width:72px;height:auto;border-radius:6px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .35s var(--ease)}
+.footer-certs a:hover{color:var(--mint)}
+.footer-certs a:hover img{transform:translateY(-4px)}
 </style>
-<link rel="stylesheet" href="assets/inner.css?v=20261214g">
+<link rel="stylesheet" href="assets/inner.css?v=20261214h">
 </head>
 <body>
 <div class="progress" aria-hidden="true"><i id="progress"></i></div>
@@ -1242,7 +1247,7 @@ html.is-loading .hero .split .wi{transform:translateY(108%)!important;transition
         </div>
         <div>
           <h4>Contact</h4>
-          <div class="footer-links"><span>Al-Sakhra Al-Mosharafa St., Amman, Jordan</span><a href="mailto:info@gsi.jo">info@gsi.jo</a><a href="tel:+96264736800">+962 6 47 3 68 00</a></div>
+          <div class="footer-links"><span>Al-Sakhra Al-Mosharafa St., Amman, Jordan</span><a href="mailto:info@gsi.jo">info@gsi.jo</a><a href="tel:+96264736800">+962 6 47 3 68 00</a></div><div class="footer-certs"><a href="assets/certs/GSI-ISO-9001-2015.pdf" target="_blank" rel="noopener" aria-label="ISO 9001 certificate (PDF)"><img src="assets/certs/iso-9001-2015-thumb.webp" alt="ISO 9001 certificate" width="200" height="283" loading="lazy"><span>ISO 9001</span></a><a href="assets/certs/GSI-ISO-14001-2015.pdf" target="_blank" rel="noopener" aria-label="ISO 14001 certificate (PDF)"><img src="assets/certs/iso-14001-2015-thumb.webp" alt="ISO 14001 certificate" width="200" height="283" loading="lazy"><span>ISO 14001</span></a><a href="assets/certs/GSI-ISO-45001-2018.pdf" target="_blank" rel="noopener" aria-label="ISO 45001 certificate (PDF)"><img src="assets/certs/iso-45001-2018-thumb.webp" alt="ISO 45001 certificate" width="200" height="283" loading="lazy"><span>ISO 45001</span></a></div>
         </div>
       </div>
       <div class="footer-bottom"><span>© 2026 Green Sources Investment (GSI). All rights reserved.</span><span>ISO 9001:2015 · ISO 14001:2015 · ISO 45001:2018</span></div>
