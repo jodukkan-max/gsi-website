@@ -801,6 +801,8 @@ html.is-loading .hero .split .wi{transform:translateY(108%)!important;transition
 /* Safari: blurred glass inside the pinned hero can stop painting after scrolling back */
 .hero .hstat,.hero .hero-tag{-webkit-backdrop-filter:none;backdrop-filter:none}
 .hero-card{will-change:auto}
+.zoom-mask{background:none;mix-blend-mode:normal;will-change:opacity}
+.zoom-mask svg{display:block;font-family:"Open Sans",system-ui,sans-serif}
 </style>
 <script>document.documentElement.classList.add("is-loading");setTimeout(function(){document.documentElement.classList.remove("is-loading");var l=document.getElementById("loader");if(l)l.style.display="none"},6000);</script>
 <link rel="stylesheet" href="assets/inner.css?v=20261214b">
@@ -924,7 +926,7 @@ html.is-loading .hero .split .wi{transform:translateY(108%)!important;transition
         <b>2009</b>
       </div>
     </div>
-    <div class="zoom-mask" id="zoomMask" aria-hidden="true"><div class="big">47<span id="zoomO">0</span>+</div><div class="sub">MWP INSTALLED</div></div>
+    <div class="zoom-mask" id="zoomMask" aria-hidden="true"><svg id="zoomSvg" width="100%" height="100%"><defs><mask id="zoomCut" maskUnits="userSpaceOnUse"><rect id="zoomCutBg" x="0" y="0" width="100%" height="100%" fill="#fff"/><g id="zoomG" fill="#000"><text id="zoomBig" text-anchor="middle" font-weight="800">470+</text><text id="zoomSub" text-anchor="middle" font-weight="800">MWP INSTALLED</text></g></mask></defs><rect x="0" y="0" width="100%" height="100%" fill="#fff" mask="url(#zoomCut)"/></svg></div>
     <div class="zoom-about" id="zoomAbout">
       <h2 class="h2">A leading <em>EPC company</em> in renewable energy.</h2>
       <p class="lead">With over 15 years of experience, Green Sources Investment (GSI) stands out today as one of the leading Engineering, Procurement, and Construction (EPC) companies in the renewable energy sector, with a deep focus on photovoltaic solar energy systems and project development.</p>
@@ -1547,13 +1549,25 @@ html.is-loading .hero .split .wi{transform:translateY(108%)!important;transition
   }
   setJourney(0);
 
+  /* the 470+ cut-out is an SVG mask: it stays sharp and never turns black, even at 60x */
+  var zoomBig = $('#zoomBig'), zoomSub = $('#zoomSub'), zoomG = $('#zoomG'), zoomCutBg = $('#zoomCutBg'), zOx = 0, zOy = 0;
   function zoomOrigin(){
-    if (!zoomO || !zoomMask) return;
-    var m = zoomMask.getBoundingClientRect(), o = zoomO.getBoundingClientRect();
-    var prev = zoomMask.style.transform; zoomMask.style.transform = 'none';
-    m = zoomMask.getBoundingClientRect(); o = zoomO.getBoundingClientRect();
-    zoomMask.style.transformOrigin = (o.left - m.left + o.width * 0.245) + 'px ' + (o.top - m.top + o.height * 0.5) + 'px';
-    zoomMask.style.transform = prev;
+    if (!zoomBig || !zoomMask) return;
+    var W = zoomMask.clientWidth, H = zoomMask.clientHeight;
+    if (!W || !H) return;
+    var fs = Math.min(W * 0.34, H * 0.62), ss = Math.max(16, Math.min(22, W * 0.016));
+    var total = fs * 0.72 + H * 0.02 + ss * 0.72, top = (H - total) / 2;
+    zoomBig.setAttribute('x', W / 2); zoomBig.setAttribute('y', top + fs * 0.72);
+    zoomBig.setAttribute('font-size', fs); zoomBig.style.letterSpacing = (-0.07 * fs) + 'px';
+    zoomSub.setAttribute('x', W / 2); zoomSub.setAttribute('y', top + fs * 0.72 + H * 0.02 + ss * 0.72);
+    zoomSub.setAttribute('font-size', ss); zoomSub.style.letterSpacing = (0.3 * ss) + 'px';
+    zoomCutBg.setAttribute('x', -W); zoomCutBg.setAttribute('y', -H); zoomCutBg.setAttribute('width', W * 3); zoomCutBg.setAttribute('height', H * 3);
+    var b; try { b = zoomBig.getExtentOfChar(2); } catch (e) { b = { x: W / 2, y: top, width: fs * 0.5, height: fs }; }
+    zOx = b.x + b.width * 0.22; zOy = b.y + b.height * 0.55;
+  }
+  function zoomScale(k){
+    if (!zoomG) return;
+    zoomG.setAttribute('transform', 'translate(' + zOx.toFixed(1) + ' ' + zOy.toFixed(1) + ') scale(' + k.toFixed(3) + ') translate(' + (-zOx).toFixed(1) + ' ' + (-zOy).toFixed(1) + ')');
   }
 
   function frame(){
@@ -1591,7 +1605,7 @@ html.is-loading .hero .split .wi{transform:translateY(108%)!important;transition
         var zp = clamp(-zr.top / (zoom.offsetHeight - vh));
         // 1) zoom through the 470+
         var s = clamp(zp / 0.42);
-        zoomMask.style.transform = 'scale(' + (1 + Math.pow(s, 3) * 60).toFixed(3) + ')';
+        zoomScale(1 + Math.pow(s, 3) * 60);
         zoomMask.style.opacity = String(1 - clamp((zp - 0.34) / 0.08));
         // 2) the image settles into its place in "Who we are"
         var q = ease(clamp((zp - 0.48) / 0.27));
