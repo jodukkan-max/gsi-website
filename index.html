@@ -1949,18 +1949,13 @@ html.is-loading .hero .split .wi{transform:translateY(108%)!important;transition
   window.addEventListener('resize', measure);
   window.addEventListener('load', measure);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-  var boost = 0, lastY = window.scrollY, on = true, t0 = 0;
-  window.addEventListener('scroll', function(){
-    var y = window.scrollY; boost = Math.min(boost + Math.abs(y - lastY) * 0.025, 12); lastY = y;
-  }, { passive: true });
+  var on = true, t0 = 0;
   if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ on = es[0].isIntersecting; }).observe(mq);
   function tick(t){
     var dt = t0 ? Math.min(0.05, (t - t0) / 1000) : 0; t0 = t;
-    boost *= Math.pow(0.08, dt);
     if (on && a.cyc && b.cyc) {
-      var f = 1 + boost;
-      a.pos = (a.pos + 70 * f * dt) % a.cyc;
-      b.pos = (b.pos + 50 * f * dt) % b.cyc;
+      a.pos = (a.pos + 70 * dt) % a.cyc;
+      b.pos = (b.pos + 50 * dt) % b.cyc;
       A.style.transform = 'translate3d(' + (-a.pos).toFixed(1) + 'px,0,0)';
       B.style.transform = 'translate3d(' + (b.pos - b.cyc).toFixed(1) + 'px,0,0)';
     }
